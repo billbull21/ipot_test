@@ -68,5 +68,18 @@
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>This app needs camera access to scan QR codes at your table.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.oemam.mobile.ipot</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>ipot</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import '../l10n/app_localizations.dart';
 import '../state/order_provider.dart';
 import '../models/order.dart';
 
@@ -20,10 +21,10 @@ class OrderTrackingScreen extends StatelessWidget {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Order Status'),
+          title: Text(AppLocalizations.of(context)!.orderStatus),
           leading: IconButton(
             icon: const Icon(Icons.home_outlined),
-            tooltip: 'Back to Home',
+            tooltip: AppLocalizations.of(context)!.backToHome,
             onPressed: () {
               context.read<OrderProvider>().reset();
               context.go('/');
@@ -83,7 +84,7 @@ class _TrackingContent extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Order Placed!',
+                  AppLocalizations.of(context)!.orderPlaced,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: Theme.of(context).colorScheme.onPrimaryContainer,
@@ -91,7 +92,7 @@ class _TrackingContent extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Order #${order.id}',
+                  AppLocalizations.of(context)!.orderNumber(order.id),
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onPrimaryContainer.withValues(alpha: 0.7),
                   ),
@@ -107,7 +108,7 @@ class _TrackingContent extends StatelessWidget {
                 const Icon(Icons.access_time_rounded),
                 const SizedBox(width: 8),
                 Text(
-                  'Estimated time: ~${order.estimatedPrepTimeMinutes} min',
+                  AppLocalizations.of(context)!.estimatedTime(order.estimatedPrepTimeMinutes!),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ],
@@ -116,7 +117,7 @@ class _TrackingContent extends StatelessWidget {
           ],
 
           Text(
-            'Order Progress',
+            AppLocalizations.of(context)!.orderProgress,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -154,7 +155,7 @@ class _TrackingContent extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Auto-refreshing…',
+                    AppLocalizations.of(context)!.autoRefreshing,
                     style: TextStyle(color: Colors.grey.shade600),
                   ),
                 ],
@@ -164,7 +165,7 @@ class _TrackingContent extends StatelessWidget {
             Center(
               child: FilledButton.icon(
                 icon: const Icon(Icons.restaurant_menu),
-                label: const Text('Order Again'),
+                label: Text(AppLocalizations.of(context)!.orderAgain),
                 onPressed: () {
                   final tableId =
                       context.read<OrderProvider>().currentOrder?.tableId ?? '';
@@ -193,6 +194,24 @@ class _StatusStep extends StatelessWidget {
     required this.isPending,
     required this.isLast,
   });
+
+  String _statusLabel(BuildContext context, OrderStatus status) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (status) {
+      case OrderStatus.pending:
+        return l10n.statusPending;
+      case OrderStatus.confirmed:
+        return l10n.statusConfirmed;
+      case OrderStatus.preparing:
+        return l10n.statusPreparing;
+      case OrderStatus.ready:
+        return l10n.statusReady;
+      case OrderStatus.served:
+        return l10n.statusServed;
+      default:
+        return l10n.statusUnknown;
+    }
+  }
 
   IconData get _icon {
     switch (status) {
@@ -253,7 +272,7 @@ class _StatusStep extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  status.displayLabel,
+                  _statusLabel(context, status),
                   style: TextStyle(
                     fontWeight:
                         isCurrent ? FontWeight.bold : FontWeight.normal,
@@ -262,9 +281,9 @@ class _StatusStep extends StatelessWidget {
                   ),
                 ),
                 if (isCurrent)
-                  const Text(
-                    'Current status',
-                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                  Text(
+                    AppLocalizations.of(context)!.currentStatus,
+                    style: const TextStyle(fontSize: 12, color: Colors.grey),
                   ),
               ],
             ),

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'api/api_client.dart';
 import 'api/services.dart';
+import 'l10n/app_localizations.dart';
 import 'navigation/app_router.dart';
 import 'state/cart_provider.dart';
 import 'state/menu_provider.dart';
@@ -36,6 +38,13 @@ class IpotApp extends StatelessWidget {
           ),
           useMaterial3: true,
         ),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: appRouter,
       ),
     );

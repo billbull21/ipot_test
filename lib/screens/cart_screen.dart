@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import '../l10n/app_localizations.dart';
 import '../state/cart_provider.dart';
 import '../state/order_provider.dart';
 import '../models/cart_item.dart';
@@ -58,7 +59,7 @@ class _CartScreenState extends State<CartScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Your Cart'),
+        title: Text(AppLocalizations.of(context)!.yourCart),
       ),
       body: Consumer<CartProvider>(
         builder: (context, cart, _) {
@@ -73,11 +74,11 @@ class _CartScreenState extends State<CartScreen> {
                     color: Colors.grey.shade400,
                   ),
                   const SizedBox(height: 16),
-                  const Text('Your cart is empty'),
+                  Text(AppLocalizations.of(context)!.cartEmpty),
                   const SizedBox(height: 24),
                   OutlinedButton(
                     onPressed: () => context.pop(),
-                    child: const Text('Browse Menu'),
+                    child: Text(AppLocalizations.of(context)!.browseMenu),
                   ),
                 ],
               ),
@@ -201,11 +202,11 @@ class _NoteField extends StatelessWidget {
       controller: controller,
       maxLines: 2,
       maxLength: 200,
-      decoration: const InputDecoration(
-        labelText: 'Special requests (optional)',
-        hintText: 'e.g. No MSG please, extra napkins…',
-        border: OutlineInputBorder(),
-        prefixIcon: Icon(Icons.note_alt_outlined),
+      decoration: InputDecoration(
+        labelText: AppLocalizations.of(context)!.specialRequests,
+        hintText: AppLocalizations.of(context)!.specialRequestsHint,
+        border: const OutlineInputBorder(),
+        prefixIcon: const Icon(Icons.note_alt_outlined),
       ),
     );
   }
@@ -224,7 +225,7 @@ class _OrderSummary extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              '${cart.itemCount} item${cart.itemCount != 1 ? 's' : ''}',
+              AppLocalizations.of(context)!.itemCount(cart.itemCount),
               style: const TextStyle(fontSize: 15),
             ),
             PriceText(
@@ -239,9 +240,9 @@ class _OrderSummary extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Total',
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.total,
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -304,9 +305,9 @@ class _SubmitOrderButton extends StatelessWidget {
                             color: Colors.white,
                           ),
                         )
-                      : const Text(
-                          'Place Order',
-                          style: TextStyle(fontSize: 16),
+                      : Text(
+                          AppLocalizations.of(context)!.placeOrder,
+                          style: const TextStyle(fontSize: 16),
                         ),
                 ),
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import '../l10n/app_localizations.dart';
 
 class QrScannerScreen extends StatefulWidget {
   const QrScannerScreen({super.key});
@@ -40,33 +41,34 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
 
     // No valid QR found — show snackbar
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Invalid QR code. Please scan a valid table QR.'),
-        duration: Duration(seconds: 2),
+      SnackBar(
+        content: Text(AppLocalizations.of(context)!.invalidQrCode),
+        duration: const Duration(seconds: 2),
       ),
     );
   }
 
   void _enterTableManually() {
+    final l10n = AppLocalizations.of(context)!;
     showDialog<String>(
       context: context,
       builder: (ctx) {
         final controller = TextEditingController();
         return AlertDialog(
-          title: const Text('Enter Table ID'),
+          title: Text(l10n.enterTableId),
           content: TextField(
             controller: controller,
             autofocus: true,
-            decoration: const InputDecoration(
-              hintText: 'e.g. T001',
-              labelText: 'Table ID',
+            decoration: InputDecoration(
+              hintText: l10n.tableIdHint,
+              labelText: l10n.enterTableId,
             ),
             textCapitalization: TextCapitalization.characters,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(l10n.cancel),
             ),
             FilledButton(
               onPressed: () {
@@ -75,7 +77,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
                 Navigator.pop(ctx);
                 context.go('/menu/$id');
               },
-              child: const Text('Go'),
+              child: Text(l10n.go),
             ),
           ],
         );
@@ -85,12 +87,13 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.white,
-        title: const Text('Scan Table QR'),
+        title: Text(l10n.scanTableQr),
         actions: [
           IconButton(
             icon: ValueListenableBuilder(
@@ -104,7 +107,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
               },
             ),
             onPressed: _controller.toggleTorch,
-            tooltip: 'Toggle flashlight',
+            tooltip: l10n.toggleFlashlight,
           ),
         ],
       ),
@@ -130,7 +133,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
                   ),
                 ),
                 icon: const Icon(Icons.keyboard),
-                label: const Text('Enter table ID manually'),
+                label: Text(l10n.enterTableIdManually),
                 onPressed: _enterTableManually,
               ),
             ),

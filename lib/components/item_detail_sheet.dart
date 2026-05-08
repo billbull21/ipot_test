@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../models/menu_item.dart';
 import '../models/cart_item.dart';
 import '../state/cart_provider.dart';
@@ -101,7 +102,9 @@ class _ItemDetailSheetState extends State<ItemDetailSheet> {
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('${widget.menuItem.name} added to cart'),
+        content: Text(
+          AppLocalizations.of(context)!.addedToCart(widget.menuItem.name),
+        ),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -194,7 +197,7 @@ class _ItemDetailSheetState extends State<ItemDetailSheet> {
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
-                                  'Required',
+                                  AppLocalizations.of(context)!.required,
                                   style: TextStyle(
                                     fontSize: 10,
                                     color: Theme.of(context)
@@ -205,7 +208,7 @@ class _ItemDetailSheetState extends State<ItemDetailSheet> {
                               ),
                             if (!group.required && group.maxSelections > 1)
                               Text(
-                                ' (Pick up to ${group.maxSelections})',
+                                ' (${AppLocalizations.of(context)!.pickUpTo(group.maxSelections)})',
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall
@@ -273,7 +276,9 @@ class _ItemDetailSheetState extends State<ItemDetailSheet> {
                     child: FilledButton(
                       onPressed: _allRequiredSatisfied ? _addToCart : null,
                       child: Text(
-                        'Add to Cart • ${Formatters.formatPrice(_totalPrice)}',
+                          AppLocalizations.of(context)!.addToCart(
+                            Formatters.formatPrice(_totalPrice),
+                          ),
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

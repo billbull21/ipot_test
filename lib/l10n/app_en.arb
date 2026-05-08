@@ -1,0 +1,168 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "IPOT — Table Ordering",
+  "@appTitle": { "description": "App title" },
+
+  "scanTableQr": "Scan Table QR",
+  "@scanTableQr": { "description": "QR scanner screen title" },
+
+  "toggleFlashlight": "Toggle flashlight",
+  "@toggleFlashlight": {},
+
+  "enterTableIdManually": "Enter table ID manually",
+  "@enterTableIdManually": {},
+
+  "enterTableId": "Enter Table ID",
+  "@enterTableId": {},
+
+  "tableIdHint": "e.g. T001",
+  "@tableIdHint": {},
+
+  "cancel": "Cancel",
+  "@cancel": {},
+
+  "go": "Go",
+  "@go": {},
+
+  "invalidQrCode": "Invalid QR code. Please scan a valid table QR.",
+  "@invalidQrCode": {},
+
+  "table": "Table {tableId}",
+  "@table": {
+    "placeholders": {
+      "tableId": { "type": "String" }
+    }
+  },
+
+  "viewCart": "View Cart",
+  "@viewCart": {},
+
+  "retry": "Retry",
+  "@retry": {},
+
+  "noItemsFound": "No items found.",
+  "@noItemsFound": {},
+
+  "searchMenu": "Search menu…",
+  "@searchMenu": {},
+
+  "addItem": "Add {itemName}",
+  "@addItem": {
+    "placeholders": {
+      "itemName": { "type": "String" }
+    }
+  },
+
+  "addedToCart": "{itemName} added to cart",
+  "@addedToCart": {
+    "placeholders": {
+      "itemName": { "type": "String" }
+    }
+  },
+
+  "required": "Required",
+  "@required": {},
+
+  "pickUpTo": "Pick up to {count}",
+  "@pickUpTo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "addToCart": "Add to Cart • {price}",
+  "@addToCart": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+
+  "yourCart": "Your Cart",
+  "@yourCart": {},
+
+  "cartEmpty": "Your cart is empty",
+  "@cartEmpty": {},
+
+  "browseMenu": "Browse Menu",
+  "@browseMenu": {},
+
+  "specialRequests": "Special requests (optional)",
+  "@specialRequests": {},
+
+  "specialRequestsHint": "e.g. No MSG please, extra napkins…",
+  "@specialRequestsHint": {},
+
+  "itemCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "total": "Total",
+  "@total": {},
+
+  "placeOrder": "Place Order",
+  "@placeOrder": {},
+
+  "orderStatus": "Order Status",
+  "@orderStatus": {},
+
+  "backToHome": "Back to Home",
+  "@backToHome": {},
+
+  "orderPlaced": "Order Placed!",
+  "@orderPlaced": {},
+
+  "orderNumber": "Order #{orderId}",
+  "@orderNumber": {
+    "placeholders": {
+      "orderId": { "type": "String" }
+    }
+  },
+
+  "estimatedTime": "Estimated time: ~{minutes} min",
+  "@estimatedTime": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+
+  "orderProgress": "Order Progress",
+  "@orderProgress": {},
+
+  "currentStatus": "Current status",
+  "@currentStatus": {},
+
+  "autoRefreshing": "Auto-refreshing…",
+  "@autoRefreshing": {},
+
+  "orderAgain": "Order Again",
+  "@orderAgain": {},
+
+  "statusPending": "Pending",
+  "@statusPending": {},
+
+  "statusConfirmed": "Confirmed",
+  "@statusConfirmed": {},
+
+  "statusPreparing": "Preparing",
+  "@statusPreparing": {},
+
+  "statusReady": "Ready",
+  "@statusReady": {},
+
+  "statusServed": "Served",
+  "@statusServed": {},
+
+  "statusUnknown": "Unknown",
+  "@statusUnknown": {},
+
+  "pageNotFound": "Page not found: {path}",
+  "@pageNotFound": {
+    "placeholders": {
+      "path": { "type": "String" }
+    }
+  }
+}

@@ -43,16 +43,7 @@ class OrderProvider extends ChangeNotifier {
         _pollTimer?.cancel();
         return;
       }
-      try {
-        final updated = await _orderService.getOrderStatus(orderId);
-        _currentOrder = updated;
-        notifyListeners();
-        if (updated.status == OrderStatus.served) {
-          _pollTimer?.cancel();
-        }
-      } catch (_) {
-        // Polling failures are silently ignored to avoid disrupting UI
-      }
+      await pollOnce();
     });
   }
 
@@ -62,6 +53,24 @@ class OrderProvider extends ChangeNotifier {
     _currentOrder = null;
     _errorMessage = '';
     notifyListeners();
+  }
+
+  /// Fetches the latest order status once. Used internally by the timer and
+  /// exposed for testing without relying on [Timer] timing.
+  Future<Order?> pollOnce() async {
+    final orderId = _currentOrder?.id;
+    if (orderId == null) return null;
+    try {
+      final updated = await _orderService.getOrderStatus(orderId);
+      _currentOrder = updated;
+      notifyListeners();
+      if (updated.status == OrderStatus.served) {
+        _pollTimer?.cancel();
+      }
+      return updated;
+    } catch (_) {
+      return null;
+    }
   }
 
   @override

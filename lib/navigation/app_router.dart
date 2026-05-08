@@ -7,6 +7,18 @@ import '../screens/order_tracking_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
+  // Handle deep links: ipot://table/{tableId}
+  // go_router receives the full URI; we redirect the custom scheme to our route.
+  redirect: (context, state) {
+    final uri = state.uri;
+    if (uri.scheme == 'ipot' && uri.host == 'table') {
+      final tableId = uri.pathSegments.firstOrNull;
+      if (tableId != null && tableId.isNotEmpty) {
+        return '/menu/$tableId';
+      }
+    }
+    return null; // no redirect needed
+  },
   routes: [
     GoRoute(
       path: '/',

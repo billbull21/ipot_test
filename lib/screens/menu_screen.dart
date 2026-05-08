@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import '../l10n/app_localizations.dart';
 import '../state/menu_provider.dart';
 import '../state/cart_provider.dart';
 import '../models/menu_item.dart';
@@ -42,6 +43,7 @@ class _MenuScreenState extends State<MenuScreen> {
       builder: (context, menu, _) {
         final restaurantName =
             menu.menuResponse?.restaurant.name ?? 'Menu';
+        final l10n = AppLocalizations.of(context)!;
         return Scaffold(
           appBar: AppBar(
             title: Column(
@@ -49,7 +51,7 @@ class _MenuScreenState extends State<MenuScreen> {
               children: [
                 Text(restaurantName),
                 Text(
-                  'Table ${widget.tableId}',
+                  l10n.table(widget.tableId),
                   style: Theme.of(context)
                       .textTheme
                       .bodySmall
@@ -63,7 +65,7 @@ class _MenuScreenState extends State<MenuScreen> {
                   children: [
                     IconButton(
                       icon: const Icon(Icons.shopping_cart_outlined),
-                      tooltip: 'View cart',
+                      tooltip: l10n.viewCart,
                       onPressed: cart.isEmpty
                           ? null
                           : () => context.push('/cart'),
@@ -127,7 +129,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 const SizedBox(height: 24),
                 FilledButton.icon(
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Retry'),
+                  label: Text(AppLocalizations.of(context)!.retry),
                   onPressed: () => menu.loadMenu(widget.tableId),
                 ),
               ],
@@ -163,7 +165,7 @@ class _MenuContent extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: SearchBar(
             controller: searchController,
-            hintText: 'Search menu…',
+            hintText: AppLocalizations.of(context)!.searchMenu,
             leading: const Icon(Icons.search),
             trailing: searchController.text.isNotEmpty
                 ? [
@@ -201,7 +203,7 @@ class _MenuContent extends StatelessWidget {
         // Items list
         Expanded(
           child: items.isEmpty
-              ? const Center(child: Text('No items found.'))
+              ? Center(child: Text(AppLocalizations.of(context)!.noItemsFound))
               : ListView.separated(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
@@ -270,7 +272,7 @@ class _MenuItemTile extends StatelessWidget {
         icon: const Icon(Icons.add_circle_outline),
         color: Theme.of(context).colorScheme.primary,
         onPressed: () => ItemDetailSheet.show(context, menuItem),
-        tooltip: 'Add ${menuItem.name}',
+        tooltip: AppLocalizations.of(context)!.addItem(menuItem.name),
       ),
       onTap: () => ItemDetailSheet.show(context, menuItem),
     );
@@ -297,6 +299,7 @@ class _CartSummaryBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<CartProvider>(
       builder: (context, cart, _) {
+        final l10n = AppLocalizations.of(context)!;
         if (cart.isEmpty) return const SizedBox.shrink();
         return SafeArea(
           child: Padding(
@@ -323,9 +326,9 @@ class _CartSummaryBar extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
-                  const Text(
-                    'View Cart',
-                    style: TextStyle(
+                  Text(
+                    l10n.viewCart,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
