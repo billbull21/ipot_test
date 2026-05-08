@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'api/api_client.dart';
@@ -9,7 +10,8 @@ import 'state/cart_provider.dart';
 import 'state/menu_provider.dart';
 import 'state/order_provider.dart';
 
-void main() {
+void main() async {
+  await dotenv.load();
   runApp(const IpotApp());
 }
 

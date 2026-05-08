@@ -1,10 +1,17 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ApiClient {
-  static const String _baseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'https://api.ipot.example.com',
-  );
+  static const _fallbackUrl = 'https://api.ipot.example.com';
+
+  static String get _baseUrl {
+    try {
+      return dotenv.env['API_BASE_URL'] ?? _fallbackUrl;
+    } catch (_) {
+      // dotenv not loaded (e.g. in unit tests) — use fallback
+      return _fallbackUrl;
+    }
+  }
 
   late final Dio _dio;
 
