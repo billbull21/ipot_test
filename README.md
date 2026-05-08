@@ -12,6 +12,20 @@ A Flutter mobile app for customer QR-code table ordering: scan → browse menu �
 >
 > Note: this project intentionally uses a feature-based folder structure (`api/`, `models/`, `screens/`, etc.) as suggested by the requirements, rather than a strict Clean Architecture layout (`domain/`, `data/`, `presentation/`).
 
+## Download APK
+
+| Platform | Link |
+|---|---|
+| Android | [⬇ Download APK (release)](assets/ipot_test.apk) |
+
+> **Note on APK size:** The APK distributed here is a *universal* build that bundles all CPU architectures (arm64-v8a, armeabi-v7a, x86_64) in a single file. When published to Google Play Store as an **AAB (Android App Bundle)**, the store automatically delivers only the slice matching the user's device architecture — resulting in a significantly smaller download size (typically 40–60% smaller).
+>
+> To build a smaller APK locally per architecture:
+> ```bash
+> flutter build apk --split-per-abi
+> ```
+> Output will be in `build/app/outputs/flutter-apk/`.
+
 ## Getting Started
 
 ### Requirements

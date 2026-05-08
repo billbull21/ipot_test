@@ -206,6 +206,10 @@ class _NoteField extends StatelessWidget {
         labelText: AppLocalizations.of(context)!.specialRequests,
         hintText: AppLocalizations.of(context)!.specialRequestsHint,
         border: const OutlineInputBorder(),
+        contentPadding: EdgeInsets.symmetric(
+          vertical: 8,
+          horizontal: 16
+        ),
         prefixIcon: const Icon(Icons.note_alt_outlined),
       ),
     );
